@@ -1,5 +1,6 @@
 package br.com.exercicio.screenmatch;
 
+import br.com.exercicio.screenmatch.model.DadosEpisodio;
 import br.com.exercicio.screenmatch.model.DadosSerie;
 import br.com.exercicio.screenmatch.service.ConsumoApi;
 import br.com.exercicio.screenmatch.service.ConverteDados;
@@ -23,6 +24,9 @@ public class ScreenmatchApplication implements CommandLineRunner {
 		ConverteDados conversor = new ConverteDados();
 		DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
 		System.out.println(dados);
+		json = consumoApi.obterDados("https://www.omdbapi.com/?t=gilmore+girls&Season=1&episode=2&apikey=6bcc7c3b");
+		DadosEpisodio dadosEpisodio = conversor.obterDados(json, DadosEpisodio.class);
+		System.out.println(dadosEpisodio);
 //		json = consumoApi.obterDados("https://coffee.alexflipnote.dev/random.json");
 //		System.out.println(json);
 	}
